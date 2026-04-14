@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Theme Guide – HIT Microscopes</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f4f6f8; color: #1a1a2e; line-height: 1.7; font-size: 15px; }
+
+  .cover {
+    background: linear-gradient(135deg, #0F1C14 0%, #0D9488 100%);
+    color: white;
+    padding: 44px 20px;
+    text-align: center;
+  }
+  .cover h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+  .cover p { font-size: 0.9rem; opacity: 0.85; max-width: 600px; margin: 0 auto; }
+  .cover .subtitle { font-size: 0.78rem; margin-top: 14px; opacity: 0.65; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 14px; }
+
+  .intro-box {
+    background: white;
+    border-left: 5px solid #0D9488;
+    border-radius: 8px;
+    padding: 18px 18px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .intro-box h2 { color: #0D9488; margin-bottom: 8px; font-size: 1rem; }
+  .intro-box p { color: #444; font-size: 0.88rem; }
+
+  .scheme-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+  }
+
+  .scheme-header {
+    padding: 22px 18px 18px;
+    color: white;
+  }
+  .scheme-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.72rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .scheme-header h2 { font-size: 1.2rem; font-weight: 800; }
+  .scheme-header .tagline { opacity: 0.85; font-size: 0.85rem; margin-top: 4px; }
+
+  .scheme-body { padding: 20px 18px; }
+
+  .swatches { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 22px; }
+  .swatch {
+    border-radius: 10px;
+    overflow: hidden;
+    width: calc(50% - 5px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  @media(min-width: 420px) { .swatch { width: calc(33% - 7px); } }
+  @media(min-width: 600px) { .swatch { width: 120px; } }
+  .swatch-color { height: 56px; }
+  .swatch-info { padding: 7px 9px; background: white; border: 1px solid #eee; border-top: none; border-radius: 0 0 10px 10px; }
+  .swatch-name { font-weight: 700; font-size: 0.75rem; color: #222; }
+  .swatch-hex { font-size: 0.68rem; color: #888; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0D9488;
+    margin-bottom: 10px;
+    margin-top: 18px;
+  }
+
+  .meaning-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
+  @media(min-width: 560px) { .meaning-grid { grid-template-columns: 1fr 1fr; } }
+
+  .meaning-card {
+    border-radius: 8px;
+    padding: 13px 14px;
+    border: 1px solid #e8ecf0;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  .meaning-dot {
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .meaning-card strong { font-size: 0.84rem; color: #1a1a2e; display: block; margin-bottom: 3px; }
+  .meaning-card span { font-size: 0.8rem; color: #555; }
+
+  .usage-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 0.82rem; }
+  .usage-table th { background: #f0f4f7; padding: 9px 10px; text-align: left; font-weight: 700; color: #333; border-bottom: 2px solid #e2e8ee; font-size: 0.78rem; }
+  .usage-table td { padding: 9px 10px; border-bottom: 1px solid #f0f0f0; color: #444; vertical-align: middle; font-size: 0.8rem; }
+  .usage-table tr:last-child td { border-bottom: none; }
+  .color-dot-inline { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+  .b2b-box { border-radius: 8px; padding: 15px 16px; margin-top: 10px; }
+  .b2b-box h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 7px; }
+  .b2b-box p { font-size: 0.82rem; }
+
+  .recommend-banner {
+    background: linear-gradient(90deg, #0F1C14, #0D9488);
+    color: white;
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+  .recommend-banner .star { font-size: 1.3rem; flex-shrink: 0; }
+
+  .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; min-width: 500px; }
+  .compare-table th { background: #1a1a2e; color: white; padding: 10px 10px; text-align: center; font-weight: 700; font-size: 0.73rem; }
+  .compare-table th:first-child { text-align: left; }
+  .compare-table td { padding: 9px 10px; border-bottom: 1px solid #eee; text-align: center; }
+  .compare-table td:first-child { text-align: left; font-weight: 600; color: #333; background: #f9f9fb; font-size: 0.78rem; }
+  .pill { display: inline-block; border-radius: 20px; padding: 2px 8px; font-size: 0.68rem; font-weight: 700; }
+  .pill-high { background: #d4f5e9; color: #0a6640; }
+  .pill-vhigh { background: #0D9488; color: white; }
+  .pill-med { background: #fff3cd; color: #7a5500; }
+  .pill-low { background: #fde8e8; color: #8b1a1a; }
+
+  .final-box {
+    background: linear-gradient(135deg, #1A1560, #C9960A);
+    color: white;
+    border-radius: 12px;
+    padding: 26px 20px;
+    margin-top: 36px;
+    text-align: center;
+  }
+  .final-box h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .final-box p { opacity: 0.9; font-size: 0.87rem; }
+
+  .tip-box {
+    background: #fff8e6;
+    border-left: 4px solid #E07B2A;
+    border-radius: 6px;
+    padding: 13px 15px;
+    font-size: 0.83rem;
+    color: #5a3e00;
+    margin-top: 14px;
+  }
+
+  .scroll-hint {
+    text-align: center;
+    font-size: 0.73rem;
+    color: #999;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div style="display:inline-block;background:rgba(255,255,255,0.18);border-radius:20px;padding:4px 16px;font-size:0.75rem;margin-bottom:14px;color:white;">PREPARED FOR CLIENT REVIEW</div>
+  <h1>🎨 Website Colour Theme Guide</h1>
+  <p>A plain-language explanation of every proposed colour scheme — what each colour means, what it communicates to your buyers, and which scheme best fits your B2B microscope business.</p>
+  <div class="subtitle">HIT Microscopes · Material Testing Equipment · B2B Portfolio & Lead Generation Website</div>
+</div>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    <h2>Why does website colour matter for your business?</h2>
+    <p>When a procurement manager, lab head, or quality control engineer lands on your website, they form an opinion in less than 5 seconds — before reading a single word. The right colours make them feel <strong>"this company is serious, credible, and professional."</strong> The wrong colours (or looking identical to every competitor) make them move on. This document explains every colour option in simple terms so you can make a confident decision.</p>
+  </div>
+
+  <!-- ===================== SCHEME 3 ===================== -->
+  <div class="scheme-card">
+    <div class="scheme-header" style="background: linear-gradient(135deg, #0F1C14 60%, #2A8C5A);">
+      <div class="badge">SCHEME 3 — ⭐ TOP RECOMMENDED</div>
+      <h2>Precision Green — "The Lab Specialist"</h2>
+      <div class="tagline">Forest Black · Precision Green · Lab White</div>
+    </div>
+    <div class="scheme-body">
+
+      <div class="recommend-banner">
+        <span class="star">⭐</span>
+        <span><strong>Our top recommendation for your business.</strong> Zero competitors use green. It has strong scientific credibility for microscopy, and will immediately stand out on IndiaMART, Google search, and at exhibitions.</span>
+      </div>
+
+      <div class="section-label">The Colours at a Glance</div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:#0F1C14;"></div><div class="swatch-info"><div class="swatch-name">Forest Black</div><div class="swatch-hex">#0F1C14</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2A8C5A;"></div><div class="swatch-info"><div class="swatch-name">Precision Green</div><div class="swatch-hex">#2A8C5A</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#50C87E;"></div><div class="swatch-info"><div class="swatch-name">Calibration Green</div><div class="swatch-hex">#50C87E</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F5FAF7; border:1px solid #ccc;"></div><div class="swatch-info"><div class="swatch-name">Lab White</div><div class="swatch-hex">#F5FAF7</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0F2E1A;"></div><div class="swatch-info"><div class="swatch-name">Deep Specimen</div><div class="swatch-hex">#0F2E1A</div></div></div>
+      </div>
+
+      <div class="section-label">What Each Colour Is Saying to Your Customer</div>
+      <div class="meaning-grid">
+        <div class="meaning-card"><div class="meaning-dot" style="background:#0F1C14;border:1px solid #555;"></div><div><strong>Forest Black — Industrial Power</strong><span>A very deep, near-black green. It conveys the weight and solidity of heavy manufacturing equipment. It says your machines are not lightweight — they are built for serious industrial work.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#2A8C5A;"></div><div><strong>Precision Green — Science in Action</strong><span>Green is the colour of fluorescence microscopy, circuit boards, biological lab environments, and calibration screens. For someone in material testing or quality control, green immediately reads as "scientific instrument."</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#50C87E;"></div><div><strong>Calibration Green — Live & Active</strong><span>This brighter green is used for highlights and live data — like the green readout on a digital measuring instrument. It communicates real-time precision, active measurement, and cutting-edge technology.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#F5FAF7; border:1px solid #ccc;"></div><div><strong>Lab White (Green Tint) — Sterile Environment</strong><span>White with an extremely subtle green tint — like the walls of a laboratory or cleanroom. It ties the colour palette together so the page feels unified and purposeful.</span></div></div>
+      </div>
+
+      <div class="section-label">Where Each Colour Appears on the Website</div>
+      <table class="usage-table">
+        <tr><th>Colour</th><th>Where It Appears</th><th>What It Achieves</th></tr>
+        <tr><td><span class="color-dot-inline" style="background:#0F1C14;border:1px solid #555;"></span>Forest Black</td><td>Navigation, hero banner, footer</td><td>Strong, memorable first impression</td></tr>
+        <tr><td><span class="color-dot-inline" style="background:#2A8C5A;"></span>Precision Green</td><td>"Request a Quote" buttons, links, badges</td><td>Drives your buyer's eye to the enquiry action</td></tr>
+        <tr><td><span class="color-dot-inline" style="background:#50C87E;"></span>Calibration Green</td><td>Key data points, spec highlights</td><td>Creates visual energy and technical confidence</td></tr>
+        <tr><td><span class="color-dot-inline" style="background:#F5FAF7;border:1px solid #ccc;"></span>Lab White</td><td>Product pages, forms, spec tables</td><td>Clean, easy-to-read environment</td></tr>
+      </table>
+
+      <div class="b2b-box" style="background:#e0f5ec; border-left: 4px solid #2A8C5A;">
+        <h4 style="color:#0F4828;">🔬 Why this is the right scheme for your buyers</h4>
+        <p style="color:#1a3a24;">Your customers are quality managers, lab heads, and procurement officers in manufacturing companies, testing labs, and research institutes. Green subconsciously communicates "this is a science company." Every competitor is blue. You will be the only green microscope company they see all day — that alone makes your website memorable.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== SCHEME 4A ===================== -->
+  <div class="scheme-card">
+    <div class="scheme-header" style="background: linear-gradient(135deg, #1C2B3A 60%, #E07B2A);">
+      <div class="badge">SCHEME 4A</div>
+      <h2>Slate & Amber — "The Trusted Engineer"</h2>
+      <div class="tagline">Slate Navy · Precision Amber · Warm Cream</div>
+    </div>
+    <div class="scheme-body">
+
+      <div class="section-label">The Colours at a Glance</div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:#1C2B3A;"></div><div class="swatch-info"><div class="swatch-name">Slate Navy</div><div class="swatch-hex">#1C2B3A</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E07B2A;"></div><div class="swatch-info"><div class="swatch-name">Precision Amber</div><div class="swatch-hex">#E07B2A</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F9F4EE; border:1px solid #ddd;"></div><div class="swatch-info"><div class="swatch-name">Warm Cream</div><div class="swatch-hex">#F9F4EE</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#8A9BAC;"></div><div class="swatch-info"><div class="swatch-name">Cool Slate</div><div class="swatch-hex">#8A9BAC</div></div></div>
+      </div>
+
+      <div class="section-label">What Each Colour Is Saying to Your Customer</div>
+      <div class="meaning-grid">
+        <div class="meaning-card"><div class="meaning-dot" style="background:#E07B2A;"></div><div><strong>Precision Amber — Craftsmanship</strong><span>Amber is the colour of precision-machined brass fittings, instrument bezels, and engineering components. It communicates craftsmanship, durability, and heritage — "we make things that last." It also drives action on quote buttons.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#F9F4EE;border:1px solid #ccc;"></div><div><strong>Warm Cream — Approachability</strong><span>Instead of cold clinical white, the warm cream background makes your website feel inviting and human. This is important for a B2B company where trust and relationship matter — the buyer should feel comfortable picking up the phone.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#1C2B3A;"></div><div><strong>Slate Navy — Dependable Authority</strong><span>A softer dark navy — less harsh than pure black, but still serious and professional. Communicates a company that is established, stable, and trustworthy.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#8A9BAC;"></div><div><strong>Cool Slate — Precision Support</strong><span>Used for labels, sub-headings, and specification text. Keeps technical information readable and professional without competing with the primary colours.</span></div></div>
+      </div>
+
+      <div class="b2b-box" style="background:#fff8f0; border-left: 4px solid #E07B2A;">
+        <h4 style="color:#7a3800;">👔 Best for: Trade buyers, procurement officers, senior decision-makers</h4>
+        <p style="color:#5a3000;">If your primary buyer is a senior procurement manager or business owner (rather than a scientist), this scheme speaks their language — professional, reliable, and premium without being cold or overly technical.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== SCHEME 4C ===================== -->
+  <div class="scheme-card">
+    <div class="scheme-header" style="background: linear-gradient(135deg, #1A1560 60%, #C9960A);">
+      <div class="badge">SCHEME 4C — 🏆 PREMIUM PICK</div>
+      <h2>Indigo & Gold — "The Prestige Instrument"</h2>
+      <div class="tagline">Deep Indigo · Optic Gold · Lavender White</div>
+    </div>
+    <div class="scheme-body">
+
+      <div class="section-label">The Colours at a Glance</div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:#1A1560;"></div><div class="swatch-info"><div class="swatch-name">Deep Indigo</div><div class="swatch-hex">#1A1560</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C9960A;"></div><div class="swatch-info"><div class="swatch-name">Optic Gold</div><div class="swatch-hex">#C9960A</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F7F6FF; border:1px solid #ccc;"></div><div class="swatch-info"><div class="swatch-name">Lavender White</div><div class="swatch-hex">#F7F6FF</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#6B68A0;"></div><div class="swatch-info"><div class="swatch-name">Muted Violet</div><div class="swatch-hex">#6B68A0</div></div></div>
+      </div>
+
+      <div class="section-label">What Each Colour Is Saying to Your Customer</div>
+      <div class="meaning-grid">
+        <div class="meaning-card"><div class="meaning-dot" style="background:#1A1560;"></div><div><strong>Deep Indigo — Prestige & Mastery</strong><span>Deep indigo is the colour of academic excellence, professional authority, and precision instruments. Think of the branding of Carl Zeiss, Leica, or Olympus — premium scientific equipment brands use deep, rich dark tones. Indigo says "we have mastered our field."</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#C9960A;"></div><div><strong>Optic Gold — Premium Quality</strong><span>Gold communicates exactly one thing: premium. For a microscope company, gold also evokes precision-machined brass and aluminium components of professional optical instruments. Your buyer will perceive your machines as top-tier products.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#F7F6FF;border:1px solid #ccc;"></div><div><strong>Lavender White — Distinctive & Refined</strong><span>A white background with an almost invisible violet tint. No competitor has anything like this. It makes every product photo look clean and refined, while feeling completely unique in the market.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#6B68A0;"></div><div><strong>Muted Violet — Intellectual Depth</strong><span>Used for supporting text and navigation links — a sophisticated purple-grey that ties the indigo and gold together. It communicates intellectual credibility and depth of knowledge.</span></div></div>
+      </div>
+
+      <div class="b2b-box" style="background:#f5f3ff; border-left: 4px solid #C9960A;">
+        <h4 style="color:#3a2e00;">🏆 Best for: Top-of-market positioning, export ambitions, large institutional buyers</h4>
+        <p style="color:#4a3800;">If you want your brand to be perceived as the premium choice in the Indian market — and be taken seriously internationally — this is the scheme. An export buyer, a NABL lab director, or a defence/aerospace quality department will see this and place you in a different category from all competitors.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== SCHEME 2 ===================== -->
+  <div class="scheme-card">
+    <div class="scheme-header" style="background: linear-gradient(135deg, #0A1628 70%, #2E86DE);">
+      <div class="badge">SCHEME 2</div>
+      <h2>Blue Light — "The Safe Professional"</h2>
+      <div class="tagline">Deep Navy · Optic Blue · Arctic White</div>
+    </div>
+    <div class="scheme-body">
+
+      <div class="section-label">The Colours at a Glance</div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:#0A1628;"></div><div class="swatch-info"><div class="swatch-name">Deep Navy</div><div class="swatch-hex">#0A1628</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2E86DE;"></div><div class="swatch-info"><div class="swatch-name">Optic Blue</div><div class="swatch-hex">#2E86DE</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#5B8AB5;"></div><div class="swatch-info"><div class="swatch-name">Steel Blue</div><div class="swatch-hex">#5B8AB5</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F0F6FF; border:1px solid #ddd;"></div><div class="swatch-info"><div class="swatch-name">Lens White</div><div class="swatch-hex">#F0F6FF</div></div></div>
+      </div>
+
+      <div class="section-label">What Each Colour Is Saying to Your Customer</div>
+      <div class="meaning-grid">
+        <div class="meaning-card"><div class="meaning-dot" style="background:#0A1628;"></div><div><strong>Deep Navy — Trust & Authority</strong><span>Navy blue is the most trusted colour in B2B buying decisions globally. It is the colour of uniforms, government, banks, and established institutions. It tells your buyer: "we have been doing this a long time and we are not going anywhere."</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#2E86DE;"></div><div><strong>Optic Blue — Technology & Intelligence</strong><span>Bright blue signals innovation, technology, and forward-thinking. For a microscope company, it reinforces the idea of advanced optics and intelligent engineering.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#5B8AB5;"></div><div><strong>Steel Blue — Consistent Professionalism</strong><span>A mid-tone blue used for supporting elements — keeps the page cohesive and easy to navigate without visual clutter.</span></div></div>
+        <div class="meaning-card"><div class="meaning-dot" style="background:#F0F6FF;border:1px solid #ccc;"></div><div><strong>Lens White (Blue-Tinted) — Clinical Precision</strong><span>Unlike plain white, this has a barely-visible blue tint — it ties the whole page together and gives a feeling of a cleanroom or scientific environment. Very subtle but very effective.</span></div></div>
+      </div>
+
+      <div class="b2b-box" style="background:#fff3cd; border-left: 4px solid #E07B2A;">
+        <h4 style="color:#7a5500;">⚠️ One important note about this scheme</h4>
+        <p style="color:#5a3e00;">Every one of your competitors — FIE Test, TrueMet, Indian Technologies, Fine Manufacturing — already uses navy blue and white. This scheme looks professional, but your website will blend in with theirs on Google search results and trade directories. We recommend this only if you specifically want a very conventional look.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== COMPARISON ===================== -->
+  <div class="scheme-card">
+    <div class="scheme-header" style="background: linear-gradient(135deg, #1a1a2e, #2A8C5A);">
+      <div class="badge">SUMMARY</div>
+      <h2>All Schemes Side by Side</h2>
+      <div class="tagline">Use this to quickly compare which scheme fits your goals</div>
+    </div>
+    <div class="scheme-body">
+      <p class="scroll-hint">← Scroll left/right to see full table →</p>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <tr>
+            <th>What matters to you</th>
+            <th>3 · Green ⭐</th>
+            <th>4A · Amber</th>
+            <th>4C · Gold 🏆</th>
+            <th>2 · Blue</th>
+          </tr>
+          <tr>
+            <td>Stands out from ALL competitors</td>
+            <td><span class="pill pill-vhigh">Very High</span></td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-vhigh">Very High</span></td>
+            <td><span class="pill pill-low">Low</span></td>
+          </tr>
+          <tr>
+            <td>Looks scientific & credible</td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-med">Medium</span></td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-high">High</span></td>
+          </tr>
+          <tr>
+            <td>Feels premium / high-end</td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-vhigh">Very High</span></td>
+            <td><span class="pill pill-med">Medium</span></td>
+          </tr>
+          <tr>
+            <td>Generates enquiries (B2B leads)</td>
+            <td><span class="pill pill-vhigh">Very High</span></td>
+            <td><span class="pill pill-vhigh">Very High</span></td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-high">High</span></td>
+          </tr>
+          <tr>
+            <td>Appeals to research / lab buyers</td>
+            <td><span class="pill pill-vhigh">Very High</span></td>
+            <td><span class="pill pill-med">Medium</span></td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-med">Medium</span></td>
+          </tr>
+          <tr>
+            <td>Appeals to trade / procurement</td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-vhigh">Very High</span></td>
+            <td><span class="pill pill-high">High</span></td>
+            <td><span class="pill pill-high">High</span></td>
+          </tr>
+          <tr>
+            <td>Feels warm & approachable</td>
+            <td><span class="pill pill-med">Medium</span></td>
+            <td><span class="pill pill-vhigh">Very High</span></td>
+            <td><span class="pill pill-med">Medium</span></td>
+            <td><span class="pill pill-med">Medium</span></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="tip-box">
+        <strong>How to use this table:</strong> Look at the row for what matters most to your business goal. If getting enquiries from labs and standing out in search results is your #1 priority — Scheme 3 wins. If positioning as the most premium brand is your goal — Scheme 4C wins. If your buyers are primarily trade procurement officers — Scheme 4A is the warmest choice.
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL RECOMMENDATION -->
+  <div class="final-box">
+    <h3>🏁 Our Final Recommendation for Your Website</h3>
+    <p>For a B2B material testing &amp; microscope lead generation website, <strong>Scheme 3 (Precision Green)</strong> is the strongest business decision — it differentiates from every competitor, has direct scientific meaning for your product category, and will be memorable to every buyer who finds you on Google, IndiaMART, or at an exhibition. If you want maximum prestige positioning and have export ambitions, <strong>Scheme 4C (Indigo &amp; Gold)</strong> is the premium alternative.</p>
+  </div>
+
+</div>
+</body>
+</html>
